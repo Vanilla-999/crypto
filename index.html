@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Playground</title>
+<style>
+    body {
+        margin: 0;
+        font-family: monospace;
+        background-color: #111;
+        color: #EEE;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    header {
+        padding: 20px;
+        text-align: center;
+        font-size: 2.2em;
+        color: #00ffe0;
+    }
+    section {
+        width: 90%;
+        max-width: 700px;
+        margin: 20px 0;
+        padding: 20px;
+        background-color: #1a1a1a;
+        border-radius: 12px;
+    }
+    h2 {
+        margin-top: 0;
+        color: #00ffe0;
+    }
+    .crypto-list {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    .crypto-item {
+        padding: 12px;
+        background-color: #222;
+        border-radius: 8px;
+        flex: 1;
+        margin: 0 5px;
+        text-align: center;
+        transition: transform 0.2s, background-color 0.2s, color 0.2s;
+    }
+    .crypto-item:hover {
+        transform: scale(1.05);
+        background-color: #00ffe0;
+        color: #111;
+        cursor: pointer;
+    }
+    input, select, button {
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 6px;
+        border: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    button {
+        background-color: #00ffe0;
+        color: #111;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    button:hover {
+        background-color: #00bfa0;
+    }
+    footer {
+        padding: 20px;
+        color: #666;
+    }
+    .chart-container {
+        width: 100%;
+        height: 400px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>Crypto Playground</header>
+
+<section>
+<h2>Top 5 kryptoměn</h2>
+<div class="crypto-list">
+    <div class="crypto-item">BTC<br>34,000$</div>
+    <div class="crypto-item">ETH<br>2,400$</div>
+    <div class="crypto-item">BNB<br>340$</div>
+    <div class="crypto-item">ADA<br>1.15$</div>
+    <div class="crypto-item">SOL<br>28$</div>
+</div>
+
+<div class="chart-container" id="chart-BTC"></div>
+</section>
+
+<section>
+<h2>Kalkulačka investic</h2>
+<label>Částka v CZK:</label>
+<input type="number" id="amount" placeholder="1000">
+<label>Kryptoměna:</label>
+<select id="coin">
+    <option value="BTC">BTC</option>
+    <option value="ETH">ETH</option>
+    <option value="BNB">BNB</option>
+    <option value="ADA">ADA</option>
+    <option value="SOL">SOL</option>
+</select>
+<button onclick="calculate()">Spočítat</button>
+<p id="result"></p>
+</section>
+
+<footer>Vytvořil Ivan 🚀</footer>
+
+<!-- TradingView Widget BEGIN -->
+<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+<script>
+function createChart(symbol, containerId) {
+    new TradingView.widget({
+        width: "100%",
+        height: 400,
+        symbol: symbol,
+        interval: "D",
+        timezone: "Etc/UTC",
+        theme: "dark",
+        style: "1",
+        locale: "cs",
+        toolbar_bg: "#1a1a1a",
+        enable_publishing: false,
+        allow_symbol_change: true,
+        container_id: containerId
+    });
+}
+
+// создаём графики для всех монет
+createChart("BINANCE:BTCUSDT", "chart-BTC");
+</script>
+<!-- TradingView Widget END -->
+
+<script>
+// Калькулятор инвестиций
+const prices = { BTC: 34000, ETH: 2400, BNB: 340, ADA: 1.15, SOL: 28 };
+
+function calculate() {
+    const amount = parseFloat(document.getElementById('amount').value);
+    const coin = document.getElementById('coin').value;
+    if (!amount || amount <= 0) {
+        document.getElementById('result').innerText = "Zadej správnou částku!";
+        return;
+    }
+    const coinAmount = (amount / prices[coin]).toFixed(6);
+    document.getElementById('result').innerText = Za ${amount} CZK bys koupil(a) ${coinAmount} ${coin}.;
+}
+</script>
+
+</body>
+</html>
